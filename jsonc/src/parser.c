@@ -306,7 +306,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
         ',', 23,
         '-', 6,
         '/', 3,
-        '0', 35,
+        '0', 36,
         ':', 25,
         '[', 26,
         '\\', 18,
@@ -321,7 +321,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == '\n' ||
           lookahead == '\r' ||
           lookahead == ' ') SKIP(20);
-      if (('1' <= lookahead && lookahead <= '9')) ADVANCE(36);
+      if (('1' <= lookahead && lookahead <= '9')) ADVANCE(37);
       END_STATE();
     case 1:
       if (lookahead == '\n') SKIP(2);
@@ -331,7 +331,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '\t' ||
           lookahead == '\r' ||
           lookahead == ' ') ADVANCE(32);
-      if (lookahead != 0) ADVANCE(33);
+      if (lookahead != 0) ADVANCE(34);
       END_STATE();
     case 2:
       if (lookahead == '"') ADVANCE(28);
@@ -343,11 +343,11 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 3:
       if (lookahead == '*') ADVANCE(5);
-      if (lookahead == '/') ADVANCE(43);
+      if (lookahead == '/') ADVANCE(44);
       END_STATE();
     case 4:
       if (lookahead == '*') ADVANCE(4);
-      if (lookahead == '/') ADVANCE(42);
+      if (lookahead == '/') ADVANCE(43);
       if (lookahead != 0) ADVANCE(5);
       END_STATE();
     case 5:
@@ -355,23 +355,23 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead != 0) ADVANCE(5);
       END_STATE();
     case 6:
-      if (lookahead == '0') ADVANCE(35);
-      if (('1' <= lookahead && lookahead <= '9')) ADVANCE(36);
+      if (lookahead == '0') ADVANCE(36);
+      if (('1' <= lookahead && lookahead <= '9')) ADVANCE(37);
       END_STATE();
     case 7:
       if (lookahead == 'a') ADVANCE(10);
       END_STATE();
     case 8:
-      if (lookahead == 'e') ADVANCE(39);
+      if (lookahead == 'e') ADVANCE(40);
       END_STATE();
     case 9:
-      if (lookahead == 'e') ADVANCE(40);
+      if (lookahead == 'e') ADVANCE(41);
       END_STATE();
     case 10:
       if (lookahead == 'l') ADVANCE(14);
       END_STATE();
     case 11:
-      if (lookahead == 'l') ADVANCE(41);
+      if (lookahead == 'l') ADVANCE(42);
       END_STATE();
     case 12:
       if (lookahead == 'l') ADVANCE(11);
@@ -391,23 +391,23 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 17:
       if (lookahead == '+' ||
           lookahead == '-') ADVANCE(19);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(38);
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(39);
       END_STATE();
     case 18:
       ADVANCE_MAP(
-        '"', 34,
-        '/', 34,
-        '\\', 34,
-        'b', 34,
-        'f', 34,
-        'n', 34,
-        'r', 34,
-        't', 34,
-        'u', 34,
+        '"', 35,
+        '/', 35,
+        '\\', 35,
+        'b', 35,
+        'f', 35,
+        'n', 35,
+        'r', 35,
+        't', 35,
+        'u', 35,
       );
       END_STATE();
     case 19:
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(38);
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(39);
       END_STATE();
     case 20:
       if (eof) ADVANCE(21);
@@ -416,7 +416,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
         ',', 23,
         '-', 6,
         '/', 3,
-        '0', 35,
+        '0', 36,
         ':', 25,
         '[', 26,
         ']', 27,
@@ -430,7 +430,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead == '\n' ||
           lookahead == '\r' ||
           lookahead == ' ') SKIP(20);
-      if (('1' <= lookahead && lookahead <= '9')) ADVANCE(36);
+      if (('1' <= lookahead && lookahead <= '9')) ADVANCE(37);
       END_STATE();
     case 21:
       ACCEPT_TOKEN(ts_builtin_sym_end);
@@ -463,12 +463,12 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead != 0 &&
           lookahead != '\n' &&
           lookahead != '"' &&
-          lookahead != '\\') ADVANCE(33);
+          lookahead != '\\') ADVANCE(34);
       END_STATE();
     case 30:
       ACCEPT_TOKEN(sym_string_content);
       if (lookahead == '*') ADVANCE(30);
-      if (lookahead == '/') ADVANCE(33);
+      if (lookahead == '/') ADVANCE(34);
       if (lookahead != 0 &&
           lookahead != '\n' &&
           lookahead != '"' &&
@@ -492,57 +492,70 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           lookahead != '\t' &&
           lookahead != '\n' &&
           lookahead != '"' &&
-          lookahead != '\\') ADVANCE(33);
+          lookahead != '\\') ADVANCE(34);
       END_STATE();
     case 33:
       ACCEPT_TOKEN(sym_string_content);
+      if (lookahead == '\r' ||
+          lookahead == 0x2028 ||
+          lookahead == 0x2029) ADVANCE(34);
       if (lookahead != 0 &&
           lookahead != '\n' &&
           lookahead != '"' &&
           lookahead != '\\') ADVANCE(33);
       END_STATE();
     case 34:
-      ACCEPT_TOKEN(sym_escape_sequence);
+      ACCEPT_TOKEN(sym_string_content);
+      if (lookahead != 0 &&
+          lookahead != '\n' &&
+          lookahead != '"' &&
+          lookahead != '\\') ADVANCE(34);
       END_STATE();
     case 35:
-      ACCEPT_TOKEN(sym_number);
-      if (lookahead == '.') ADVANCE(37);
-      if (lookahead == 'E' ||
-          lookahead == 'e') ADVANCE(17);
+      ACCEPT_TOKEN(sym_escape_sequence);
       END_STATE();
     case 36:
       ACCEPT_TOKEN(sym_number);
-      if (lookahead == '.') ADVANCE(37);
+      if (lookahead == '.') ADVANCE(38);
       if (lookahead == 'E' ||
           lookahead == 'e') ADVANCE(17);
-      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(36);
       END_STATE();
     case 37:
       ACCEPT_TOKEN(sym_number);
+      if (lookahead == '.') ADVANCE(38);
       if (lookahead == 'E' ||
           lookahead == 'e') ADVANCE(17);
       if (('0' <= lookahead && lookahead <= '9')) ADVANCE(37);
       END_STATE();
     case 38:
       ACCEPT_TOKEN(sym_number);
+      if (lookahead == 'E' ||
+          lookahead == 'e') ADVANCE(17);
       if (('0' <= lookahead && lookahead <= '9')) ADVANCE(38);
       END_STATE();
     case 39:
-      ACCEPT_TOKEN(sym_true);
+      ACCEPT_TOKEN(sym_number);
+      if (('0' <= lookahead && lookahead <= '9')) ADVANCE(39);
       END_STATE();
     case 40:
-      ACCEPT_TOKEN(sym_false);
+      ACCEPT_TOKEN(sym_true);
       END_STATE();
     case 41:
-      ACCEPT_TOKEN(sym_null);
+      ACCEPT_TOKEN(sym_false);
       END_STATE();
     case 42:
-      ACCEPT_TOKEN(sym_comment);
+      ACCEPT_TOKEN(sym_null);
       END_STATE();
     case 43:
       ACCEPT_TOKEN(sym_comment);
+      END_STATE();
+    case 44:
+      ACCEPT_TOKEN(sym_comment);
       if (lookahead != 0 &&
-          lookahead != '\n') ADVANCE(43);
+          lookahead != '\n' &&
+          lookahead != '\r' &&
+          lookahead != 0x2028 &&
+          lookahead != 0x2029) ADVANCE(44);
       END_STATE();
     default:
       return false;

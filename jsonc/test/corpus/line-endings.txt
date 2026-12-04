@@ -1,0 +1,92 @@
+==================
+Lone CR ends comment
+==================
+
+{"host":"x" // note,"required":true
+}
+
+------------------
+
+(document
+  (object
+    (pair
+      (string
+        (string_content))
+      (string
+        (string_content)))
+    (comment)
+    (pair
+      (string
+        (string_content))
+      (true))))
+
+==================
+CRLF ends comment
+==================
+
+{"host":"x" // note
+,"required":true
+}
+
+------------------
+
+(document
+  (object
+    (pair
+      (string
+        (string_content))
+      (string
+        (string_content)))
+    (comment)
+    (pair
+      (string
+        (string_content))
+      (true))))
+
+==================
+Unicode separator ends comment and is invalid whitespace
+==================
+
+{"host":"x" // note ,"required":true
+}
+
+------------------
+
+(document
+  (object
+    (pair
+      (string
+        (string_content))
+      (string
+        (string_content)))
+    (comment)
+    (ERROR
+      (UNEXPECTED 8232))
+    (pair
+      (string
+        (string_content))
+      (true))))
+
+==================
+Unicode paragraph separator ends comment and is invalid whitespace
+==================
+
+{"host":"x" // note ,"required":true
+}
+
+------------------
+
+(document
+  (object
+    (pair
+      (string
+        (string_content))
+      (string
+        (string_content)))
+    (comment)
+    (ERROR
+      (UNEXPECTED 8233))
+    (pair
+      (string
+        (string_content))
+      (true))))

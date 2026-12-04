@@ -10,6 +10,16 @@
         "json"
       ],
       "highlights": "queries/highlights.scm"
+    },
+    {
+      "name": "jsonc",
+      "camelcase": "JSONC",
+      "scope": "source.jsonc",
+      "path": "jsonc",
+      "file-types": [
+        "jsonc"
+      ],
+      "highlights": "../queries/highlights.scm"
     }
   ],
   "metadata": {

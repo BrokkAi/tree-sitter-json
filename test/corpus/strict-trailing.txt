@@ -1,0 +1,12 @@
+==================
+Strict trailing comma
+==================
+
+[1,]
+
+------------------
+
+(document
+  (array
+    (number)
+    (ERROR)))

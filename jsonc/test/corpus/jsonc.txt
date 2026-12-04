@@ -1,0 +1,144 @@
+==================
+Comments and trailing commas
+==================
+
+// header
+{ /* before */ "a": 1, // between
+ "b": [1, /* c */ ],
+} // after root
+
+------------------
+
+(document
+  (comment)
+  (object
+    (comment)
+    (pair
+      (string
+        (string_content))
+      (number))
+    (comment)
+    (pair
+      (string
+        (string_content))
+      (array
+        (number)
+        (comment))))
+  (comment))
+
+==================
+Nested trailing commas
+==================
+
+{"a": {"b": [1,],},}
+
+------------------
+
+(document
+  (object
+    (pair
+      (string
+        (string_content))
+      (object
+        (pair
+          (string
+            (string_content))
+          (array
+            (number)))))))
+
+==================
+Comment markers in strings
+==================
+
+["//", "/* */", "http://x//y",]
+
+------------------
+
+(document
+  (array
+    (string
+      (string_content))
+    (string
+      (string_content))
+    (string
+      (string_content))))
+
+==================
+Double comma array
+==================
+
+[1,,2]
+
+------------------
+
+(document
+  (array
+    (number)
+    (ERROR)
+    (number)))
+
+==================
+Empty comma array
+==================
+
+[,]
+
+------------------
+
+(document
+  (array
+    (ERROR)))
+
+==================
+Empty comma object
+==================
+
+{,}
+
+------------------
+
+(document
+  (object
+    (ERROR)))
+
+==================
+Double comma object
+==================
+
+{"a":1,,}
+
+------------------
+
+(document
+  (object
+    (pair
+      (string
+        (string_content))
+      (number))
+    (ERROR)))
+
+==================
+Unclosed string
+==================
+
+{"a": "unfinished
+
+------------------
+
+(ERROR
+  (string
+    (string_content))
+  (string_content))
+
+==================
+Unterminated block comment
+==================
+
+[1, /* unfinished
+
+------------------
+
+(document
+  (ERROR
+    (number)
+    (UNEXPECTED '\0')))

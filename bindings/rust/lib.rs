@@ -22,12 +22,16 @@ use tree_sitter_language::LanguageFn;
 
 extern "C" {
     fn brokk_tree_sitter_json() -> *const ();
+    fn brokk_tree_sitter_jsonc() -> *const ();
 }
 
 /// The tree-sitter [`LanguageFn`][LanguageFn] for this grammar.
 ///
 /// [LanguageFn]: https://docs.rs/tree-sitter-language/*/tree_sitter_language/struct.LanguageFn.html
 pub const LANGUAGE: LanguageFn = unsafe { LanguageFn::from_raw(brokk_tree_sitter_json) };
+
+/// The JSONC language, allowing comments and trailing commas.
+pub const LANGUAGE_JSONC: LanguageFn = unsafe { LanguageFn::from_raw(brokk_tree_sitter_jsonc) };
 
 /// The Brokk-maintained grammar package version.
 pub const GRAMMAR_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -37,11 +41,31 @@ pub const GRAMMAR_VERSION: &str = env!("CARGO_PKG_VERSION");
 /// [`node-types.json`]: https://tree-sitter.github.io/tree-sitter/using-parsers#static-node-types
 pub const NODE_TYPES: &str = include_str!("../../src/node-types.json");
 
+/// The JSONC grammar node types.
+pub const NODE_TYPES_JSONC: &str = include_str!("../../jsonc/src/node-types.json");
+
 /// The syntax highlighting query for this language.
 pub const HIGHLIGHTS_QUERY: &str = include_str!("../../queries/highlights.scm");
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn test_jsonc_trailing_commas_and_strict_json() {
+        let mut parser = tree_sitter::Parser::new();
+        parser.set_language(&super::LANGUAGE_JSONC.into()).unwrap();
+        assert!(!parser
+            .parse(r#"{"a":[1,],}"#, None)
+            .unwrap()
+            .root_node()
+            .has_error());
+        parser.set_language(&super::LANGUAGE.into()).unwrap();
+        assert!(parser
+            .parse(r#"{"a":[1,],}"#, None)
+            .unwrap()
+            .root_node()
+            .has_error());
+    }
+
     #[test]
     fn test_can_load_grammar() {
         let mut parser = tree_sitter::Parser::new();

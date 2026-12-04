@@ -35,3 +35,6 @@ go.sum linguist-generated
 bindings/swift/** linguist-generated
 Package.swift linguist-generated
 Package.resolved linguist-generated
+
+# Preserve literal CR and CRLF in the line-ending corpus.
+jsonc/test/corpus/line-endings.txt -text whitespace=cr-at-eol
